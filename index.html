@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Mời Year End Party 2026 - TLTS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060913',
+            navydeep: '#0b1222',
+            tlts: {
+              DEFAULT: '#FF9900',
+              bright: '#FFA000',
+              dark: '#CC7A00',
+            },
+            gold: {
+              light: '#f9e59c',
+              DEFAULT: '#F5C563',
+              dark: '#9e7a1a',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Nền chuyển sắc nhung xanh navy đậm sang trọng */
+    body {
+      background: radial-gradient(circle at top center, #111c36 0%, #070b14 55%, #04060c 100%);
+      color: #f3efe6;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Hiệu ứng chữ ánh kim vàng đồng - cam TLTS */
+    .text-gold-gradient {
+      background: linear-gradient(120deg, #ff9900 0%, #fcf6ba 28%, #f5c563 55%, #ffa000 80%, #ffdf8c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Viền vàng ánh kim tinh tế */
+    .card-luxury {
+      background: linear-gradient(145deg, rgba(16, 26, 48, 0.78), rgba(8, 13, 25, 0.88));
+      border: 1px solid rgba(255, 153, 0, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(249, 229, 156, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Nút bấm cam - vàng đồng cao cấp */
+    .btn-gold {
+      background: linear-gradient(135deg, #FF9900 0%, #F5C563 55%, #FFA000 100%);
+      color: #090d16;
+      box-shadow: 0 6px 24px rgba(255, 153, 0, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 153, 0, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline-gold {
+      border: 1px solid rgba(245, 197, 99, 0.55);
+      color: #f5df8e;
+      background: rgba(255, 153, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-gold:hover {
+      background: rgba(255, 153, 0, 0.2);
+      border-color: #FF9900;
+      transform: translateY(-1px);
+    }
+
+    /* Hiệu ứng phong bì mở thiệp */
+    #envelope-overlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Đường kẻ trang trí */
+    .divider-gold {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.85) 50%, transparent 100%);
+    }
+
+    /* Con dấu sáp cam - vàng */
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #ffe69e, #FF9900 58%, #9c5700 100%);
+      box-shadow: 0 8px 25px rgba(255, 153, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Hoạt ảnh xuất hiện mềm mại */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tối ưu khi in hoặc lưu PDF */
+    @media print {
+      body {
+        background: #0b1222 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #bg-canvas,
+      #confetti-canvas,
+      #envelope-overlay,
+      #floating-controls,
+      #customizer-drawer,
+      #rsvp-modal,
+      #toast-box,
+      .no-print {
+        display: none !important;
+      }
+      main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      .fade-in-up {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .card-luxury {
+        box-shadow: none !important;
+        border: 1px solid #d4af37 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-gold selection:text-obsidian">
+  <!-- Nền hạt bụi vàng rơi nhẹ -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <!-- Canvas pháo hoa giấy (confetti) màu vàng -->
+  <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- MÀN HÌNH MỞ ĐẦU (PHONG BÌ THIỆP ĐÓNG) -->
+  <div
+    id="envelope-overlay"
+    class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-gradient-to-b from-[#0b1326] via-[#060913] to-[#04060b]"
+  >
+    <div class="relative w-full max-w-lg text-center">
+      <!-- Khung phong bì sang trọng -->
+      <div class="card-luxury rounded-3xl p-8 sm:p-12 border border-gold/40 relative overflow-hidden">
+        <!-- Họa tiết góc -->
+        <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-gold/60 rounded-tl-lg"></div>
+        <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-gold/60 rounded-tr-lg"></div>
+        <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-gold/60 rounded-bl-lg"></div>
+        <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-gold/60 rounded-br-lg"></div>
+
+        <!-- Logo TLTS (ưu tiên ảnh gốc, tự fallback sang SVG nếu không tìm thấy file) -->
+        <div class="flex justify-center mb-4">
+          <svg
+            class="h-10 sm:h-12 w-auto drop-shadow-[0_4px_16px_rgba(255,153,0,0.45)]"
+            viewBox="0 0 360 95"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="TLTS Logo"
+          >
+            <g transform="skewX(-12) translate(16, 0)" fill="#FF9900">
+              <rect x="6" y="10" width="76" height="19" rx="7" />
+              <rect x="33" y="10" width="22" height="75" rx="7" />
+              <rect x="92" y="10" width="22" height="75" rx="7" />
+              <rect x="92" y="66" width="66" height="19" rx="7" />
+              <rect x="164" y="10" width="76" height="19" rx="7" />
+              <rect x="191" y="10" width="22" height="75" rx="7" />
+              <path d="M250 32 C250 18 261 10 278 10 L322 10 L322 29 L280 29 C274 29 272 31 272 35 C272 39 275 41 282 41 L306 41 C323 41 334 50 334 64 C334 78 322 85 304 85 L254 85 L254 66 L300 66 C308 66 312 64 312 60 C312 56 308 54 300 54 L276 54 C259 54 250 45 250 32 Z" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="uppercase tracking-[0.2em] text-[11px] sm:text-xs text-gold-light/90 mb-3 font-medium" id="cover-company">
+          CÔNG TY TNHH TL TECHNOLOGIES AND SERVICE VIETNAM
+        </p>
+        <div class="divider-gold w-24 mx-auto mb-6"></div>
+
+        <p class="text-sm text-gray-300 tracking-wide mb-2">Thân mời nội bộ</p>
+        <h2 class="font-serif text-2xl sm:text-3xl text-gold-light mb-8 italic" id="cover-recipient">
+          Toàn Thể Anh Chị Em Thành Viên TLTS
+        </h2>
+
+        <!-- Con dấu sáp & nút mở thiệp -->
+        <button
+          id="open-card-btn"
+          class="wax-seal w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center text-obsidian font-semibold hover:scale-105 active:scale-95 transition-transform duration-300 cursor-pointer mb-6"
+          aria-label="Mở thiệp mời"
+        >
+          <svg class="w-7 h-7 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span class="text-[11px] uppercase tracking-wider font-bold">Mở Thiệp</span>
+        </button>
+
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-gold-gradient tracking-wider">
+          YEAR END PARTY 2026
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-400 mt-3 tracking-wide">
+          Chạm vào con dấu để mở thiệp mời
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG THIỆP CHÍNH -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <!-- Thanh điều khiển nhanh ở góc trên (Ẩn khi in) -->
+    <div id="floating-controls" class="no-print flex flex-wrap items-center justify-between gap-3 mb-8 fade-in-up">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-gold-light/90 bg-navydeep/70 border border-tlts/35 rounded-full px-4 py-2 backdrop-blur">
+        <span class="w-2 h-2 rounded-full bg-tlts animate-pulse"></span>
+        <span>Thiệp mời nội bộ YEP 2026 • TLTS</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="open-customizer-btn"
+          class="btn-outline-gold rounded-full px-4 py-2 text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Tùy chỉnh thiệp</span>
+        </button>
+        <button
+          id="print-btn"
+          class="btn-outline-gold rounded-full px-4 py-2 text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>In / Lưu thiệp</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KHỐI HERO THIỆP MỜI -->
+    <section class="card-luxury rounded-3xl p-7 sm:p-12 md:p-16 text-center relative overflow-hidden mb-10 fade-in-up">
+      <div class="absolute top-5 left-5 w-10 h-10 border-t-2 border-l-2 border-gold/50 rounded-tl-xl"></div>
+      <div class="absolute top-5 right-5 w-10 h-10 border-t-2 border-r-2 border-gold/50 rounded-tr-xl"></div>
+      <div class="absolute bottom-5 left-5 w-10 h-10 border-b-2 border-l-2 border-gold/50 rounded-bl-xl"></div>
+      <div class="absolute bottom-5 right-5 w-10 h-10 border-b-2 border-r-2 border-gold/50 rounded-br-xl"></div>
+
+      <!-- Logo TLTS trên đầu thiệp chính -->
+      <div class="flex justify-center mb-5">
+        <svg
+          class="h-12 sm:h-16 w-auto drop-shadow-[0_6px_22px_rgba(255,153,0,0.45)]"
+          viewBox="0 0 360 95"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="TLTS Logo"
+        >
+          <g transform="skewX(-12) translate(16, 0)" fill="#FF9900">
+            <rect x="6" y="10" width="76" height="19" rx="7" />
+            <rect x="33" y="10" width="22" height="75" rx="7" />
+            <rect x="92" y="10" width="22" height="75" rx="7" />
+            <rect x="92" y="66" width="66" height="19" rx="7" />
+            <rect x="164" y="10" width="76" height="19" rx="7" />
+            <rect x="191" y="10" width="22" height="75" rx="7" />
+            <path d="M250 32 C250 18 261 10 278 10 L322 10 L322 29 L280 29 C274 29 272 31 272 35 C272 39 275 41 282 41 L306 41 C323 41 334 50 334 64 C334 78 322 85 304 85 L254 85 L254 66 L300 66 C308 66 312 64 312 60 C312 56 308 54 300 54 L276 54 C259 54 250 45 250 32 Z" />
+          </g>
+        </svg>
+      </div>
+
+      <p id="display-company" class="uppercase tracking-[0.22em] text-xs sm:text-sm text-gold-light/90 font-medium mb-4">
+        CÔNG TY TNHH TL TECHNOLOGIES AND SERVICE VIETNAM
+      </p>
+
+      <div class="inline-flex items-center gap-3 text-gold/70 mb-5">
+        <span class="w-10 h-[1px] bg-tlts/70"></span>
+        <span class="text-xs uppercase tracking-[0.2em]">Thiệp Mời Nội Bộ</span>
+        <span class="w-10 h-[1px] bg-tlts/70"></span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-gold-gradient leading-tight mb-4">
+        YEAR END PARTY 2026
+      </h1>
+
+      <p class="font-serif italic text-lg sm:text-2xl text-gold-light/90 mb-8">
+        “Đồng Lòng Bứt Phá – Vươn Tầm Tương Lai”
+      </p>
+
+      <div class="divider-gold max-w-md mx-auto mb-8"></div>
+
+      <div class="max-w-xl mx-auto">
+        <p class="text-xs uppercase tracking-[0.25em] text-gray-400 mb-2">Thân mời toàn thể</p>
+        <p id="display-recipient" class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-6">
+          Toàn Thể Anh Chị Em Thành Viên TLTS
+        </p>
+      </div>
+
+      <!-- ĐỒNG HỒ ĐẾM NGƯỢC -->
+      <div class="mt-8 pt-8 border-t border-gold/20">
+        <p class="text-xs uppercase tracking-[0.22em] text-gold-light/80 mb-5">Đếm ngược đến giờ G</p>
+        <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-lg mx-auto">
+          <div class="bg-obsidian/70 border border-gold/30 rounded-2xl py-3 sm:py-4 px-2">
+            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 uppercase tracking-wider mt-1">Ngày</div>
+          </div>
+          <div class="bg-obsidian/70 border border-gold/30 rounded-2xl py-3 sm:py-4 px-2">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 uppercase tracking-wider mt-1">Giờ</div>
+          </div>
+          <div class="bg-obsidian/70 border border-gold/30 rounded-2xl py-3 sm:py-4 px-2">
+            <div id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 uppercase tracking-wider mt-1">Phút</div>
+          </div>
+          <div class="bg-obsidian/70 border border-gold/30 rounded-2xl py-3 sm:py-4 px-2">
+            <div id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-bold text-gold-light">00</div>
+            <div class="text-[11px] sm:text-xs text-gray-400 uppercase tracking-wider mt-1">Giây</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nút kêu gọi hành động -->
+      <div class="no-print mt-10 flex flex-wrap justify-center gap-4">
+        <button
+          id="open-rsvp-btn"
+          class="btn-gold rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold tracking-wide cursor-pointer flex items-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Xác nhận tham dự (RSVP)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LỜI CHÚC CUỐI NĂM -->
+    <section class="card-luxury rounded-3xl p-7 sm:p-12 mb-10 fade-in-up">
+      <div class="text-center mb-6">
+        <span class="text-xs uppercase tracking-[0.26em] text-gold/80">Thông Điệp Tri Ân</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-gold-gradient mt-2">
+          Lời Chúc Cuối Năm
+        </h2>
+        <div class="divider-gold w-28 mx-auto mt-4"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto text-center space-y-5 text-gray-200 leading-relaxed text-sm sm:text-base">
+        <p id="display-wishes" class="whitespace-pre-line">
+          Một năm 2026 đầy nhiệt huyết và dấu ấn sắp khép lại. Thay mặt Ban Lãnh Đạo CÔNG TY TNHH TL TECHNOLOGIES AND SERVICE VIETNAM (TLTS), xin gửi lời cảm ơn chân thành và sâu sắc nhất đến toàn thể anh chị em nhân viên đã luôn nỗ lực, đoàn kết và cống hiến hết mình trong suốt chặng đường vừa qua.
+
+          Year End Party 2026 là dịp để đại gia đình TLTS cùng nhìn lại những thành tựu tự hào, tri ân nhau bằng những cái bắt tay thật chặt và cùng nhau bùng nổ trong một đêm tiệc ấm áp, tràn ngập tiếng cười. Chúc toàn thể anh chị em thật nhiều sức khỏe, niềm vui và sẵn sàng bứt phá rực rỡ trong năm mới 2027!
+        </p>
+        <p class="font-serif italic text-gold-light text-lg pt-2">
+          Hẹn gặp tất cả anh chị em TLTS tại đêm tiệc!
+        </p>
+      </div>
+    </section>
+
+    <!-- THÔNG TIN SỰ KIỆN (3 CARD) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 fade-in-up">
+      <!-- Thời gian -->
+      <div class="card-luxury rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+        <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto mb-4 text-gold-light">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl text-gold-light mb-2">Thời Gian</h3>
+        <p id="display-time" class="text-white font-medium text-sm sm:text-base">
+          18:00 – 22:00, Thứ Năm
+        </p>
+        <p id="display-date-text" class="text-gray-400 text-sm mt-1">
+          Ngày 08 Tháng 01 Năm 2026
+        </p>
+      </div>
+
+      <!-- Địa điểm -->
+      <div class="card-luxury rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+        <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto mb-4 text-gold-light">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl text-gold-light mb-2">Địa Điểm</h3>
+        <p id="display-venue" class="text-white font-medium text-sm sm:text-base">
+          Sesan Restaurant
+        </p>
+        <p id="display-address" class="text-gray-400 text-sm mt-1 mb-3">
+          TP. Hồ Chí Minh
+        </p>
+        <a
+          id="display-map-link"
+          href="https://maps.app.goo.gl/Eb3dHawMi5jR5PnAA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="no-print inline-flex items-center gap-1.5 text-xs font-medium text-tlts hover:text-gold-light border border-tlts/40 hover:border-gold rounded-full px-3.5 py-1.5 bg-tlts/10 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          <span>Xem bản đồ Google Maps</span>
+        </a>
+      </div>
+
+      <!-- Dress Code -->
+      <div class="card-luxury rounded-2xl p-6 text-center hover:border-gold/60 transition-colors">
+        <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center mx-auto mb-4 text-gold-light">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl text-gold-light mb-2">Dress Code</h3>
+        <p id="display-dresscode" class="text-white font-medium text-sm sm:text-base">
+          Trắng / Đen (Black &amp; White)
+        </p>
+        <div class="flex items-center justify-center gap-2.5 mt-3">
+          <span class="w-5 h-5 rounded-full bg-white border border-gray-300 shadow-sm" title="Trắng (White)"></span>
+          <span class="w-5 h-5 rounded-full bg-[#0a0a0a] border border-gray-500 shadow-sm" title="Đen (Black)"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NỘI DUNG CHƯƠNG TRÌNH (TIMELINE) -->
+    <section class="card-luxury rounded-3xl p-7 sm:p-12 fade-in-up">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.26em] text-gold/80">Lịch Trình Đêm Tiệc</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-gold-gradient mt-2">
+          Nội Dung Chương Trình
+        </h2>
+        <div class="divider-gold w-28 mx-auto mt-4"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto relative">
+        <!-- Trục dọc vàng -->
+        <div class="hidden sm:block absolute left-1/2 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-gold/50 to-transparent -translate-x-1/2"></div>
+
+        <div class="space-y-6 sm:space-y-8">
+          <!-- Item 1 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8">
+            <div class="sm:w-1/2 sm:text-right sm:pr-8">
+              <span class="text-gold-light font-semibold tracking-wider text-sm">18:00 – 18:30</span>
+              <h4 class="font-serif text-lg sm:text-xl text-white mt-0.5">Đón Khách &amp; Check-in</h4>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Chụp ảnh tại photobooth ánh kim &amp; thưởng thức welcome drink.</p>
+            </div>
+            <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-gold/20"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8">
+            <div class="hidden sm:block sm:w-1/2"></div>
+            <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-gold/20"></div>
+            <div class="sm:w-1/2 sm:pl-8">
+              <span class="text-gold-light font-semibold tracking-wider text-sm">18:30 – 19:00</span>
+              <h4 class="font-serif text-lg sm:text-xl text-white mt-0.5">Khai Mạc &amp; Nhìn Lại 2026</h4>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Tiết mục mở màn, video tổng kết hành trình &amp; phát biểu Ban Lãnh Đạo.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8">
+            <div class="sm:w-1/2 sm:text-right sm:pr-8">
+              <span class="text-gold-light font-semibold tracking-wider text-sm">19:00 – 19:30</span>
+              <h4 class="font-serif text-lg sm:text-xl text-white mt-0.5">Vinh Danh &amp; Tri Ân</h4>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Trao giải thưởng cho các cá nhân và tập thể xuất sắc nhất năm.</p>
+            </div>
+            <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-gold/20"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8">
+            <div class="hidden sm:block sm:w-1/2"></div>
+            <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-gold/20"></div>
+            <div class="sm:w-1/2 sm:pl-8">
+              <span class="text-gold-light font-semibold tracking-wider text-sm">19:30 – 20:30</span>
+              <h4 class="font-serif text-lg sm:text-xl text-white mt-0.5">Gala Dinner &amp; Nâng Ly</h4>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Cùng nâng ly chúc mừng năm mới và thưởng thức tiệc tối thượng hạng.</p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8">
+            <div class="sm:w-1/2 sm:text-right sm:pr-8">
+              <span class="text-gold-light font-semibold tracking-wider text-sm">20:30 – 21:15</span>
+              <h4 class="font-serif text-lg sm:text-xl text-white mt-0.5">Lucky Draw – Bốc Thăm May Mắn</h4>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Hàng loạt phần quà giá trị dành cho những vị khách may mắn nhất.</p>
+            </div>
+            <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-gold/20"></div>
+            <div class="hidden sm:block sm:w-1/2"></div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-8">
+            <div class="hidden sm:block sm:w-1/2"></div>
+            <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-gold/20"></div>
+            <div class="sm:w-1/2 sm:pl-8">
+              <span class="text-gold-light font-semibold tracking-wider text-sm">21:15 – 22:00</span>
+              <h4 class="font-serif text-lg sm:text-xl text-white mt-0.5">Âm Nhạc &amp; Giao Lưu Tự Do</h4>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1">Bùng nổ cùng ban nhạc acoustic / DJ và khép lại đêm tiệc đáng nhớ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-gray-500 mt-10 pb-4">
+      © 2026 CÔNG TY TNHH TL TECHNOLOGIES AND SERVICE VIETNAM (TLTS) • Sự kiện nội bộ
+    </footer>
+  </main>
+
+  <!-- BẢNG TÙY CHỈNH NHANH (DRAWER) -->
+  <aside
+    id="customizer-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-sm bg-[#090f1e]/95 border-l border-gold/30 backdrop-blur-xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
+  >
+    <div class="flex items-center justify-between px-6 py-5 border-b border-gold/20">
+      <h3 class="font-serif text-xl text-gold-light">Tùy Chỉnh Thiệp Nhanh</h3>
+      <button id="close-customizer-btn" class="text-gray-400 hover:text-gold-light cursor-pointer p-1">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-6 space-y-4 overflow-y-auto flex-1 text-sm">
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Tên công ty / Đơn vị</label>
+        <input id="input-company" type="text" value="CÔNG TY TNHH TL TECHNOLOGIES AND SERVICE VIETNAM" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Tên người nhận / Phòng ban</label>
+        <input id="input-recipient" type="text" value="Toàn Thể Anh Chị Em Thành Viên TLTS" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Giờ tổ chức</label>
+        <input id="input-time" type="text" value="18:00 – 22:00, Thứ Năm" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Ngày hiển thị</label>
+        <input id="input-date-text" type="text" value="Ngày 08 Tháng 01 Năm 2026" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Tên địa điểm</label>
+        <input id="input-venue" type="text" value="Sesan Restaurant" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Địa chỉ</label>
+        <input id="input-address" type="text" value="TP. Hồ Chí Minh" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Link Google Maps</label>
+        <input id="input-map-link" type="url" value="https://maps.app.goo.gl/Eb3dHawMi5jR5PnAA" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Dress Code</label>
+        <input id="input-dresscode" type="text" value="Trắng / Đen (Black & White)" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Tên địa điểm</label>
+        <input id="input-venue" type="text" value="Grand Ballroom – White Palace" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Địa chỉ</label>
+        <input id="input-address" type="text" value="194 Hoàng Văn Thụ, Phú Nhuận, TP.HCM" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Lời chúc cuối năm</label>
+        <textarea id="input-wishes" rows="6" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-3.5 py-2.5 text-white focus:outline-none focus:border-gold leading-relaxed">Một năm 2026 đầy nhiệt huyết và dấu ấn sắp khép lại. Thay mặt Ban Lãnh Đạo CÔNG TY TNHH TL TECHNOLOGIES AND SERVICE VIETNAM (TLTS), xin gửi lời cảm ơn chân thành và sâu sắc nhất đến toàn thể anh chị em nhân viên đã luôn nỗ lực, đoàn kết và cống hiến hết mình trong suốt chặng đường vừa qua.
+
+Year End Party 2026 là dịp để đại gia đình TLTS cùng nhìn lại những thành tựu tự hào, tri ân nhau bằng những cái bắt tay thật chặt và cùng nhau bùng nổ trong một đêm tiệc ấm áp, tràn ngập tiếng cười. Chúc toàn thể anh chị em thật nhiều sức khỏe, niềm vui và sẵn sàng bứt phá rực rỡ trong năm mới 2027!</textarea>
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-gold/20 flex gap-3">
+      <button id="apply-custom-btn" class="btn-gold flex-1 rounded-full py-2.5 text-sm font-semibold cursor-pointer">
+        Áp dụng ngay
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL XÁC NHẬN THAM DỰ (RSVP) -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="card-luxury w-full max-w-md rounded-3xl p-6 sm:p-8 relative">
+      <button id="close-rsvp-btn" class="absolute top-5 right-5 text-gray-400 hover:text-gold-light cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-serif text-2xl sm:text-3xl text-gold-gradient font-semibold mb-1">Xác Nhận Tham Dự</h3>
+      <p class="text-xs sm:text-sm text-gray-400 mb-6">Dành riêng cho nhân viên nội bộ TLTS.</p>
+
+      <form id="rsvp-form" class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Họ tên nhân viên *</label>
+          <input id="rsvp-name" type="text" required placeholder="Nguyễn Văn A" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-4 py-2.5 text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Phòng ban / Bộ phận *</label>
+          <input id="rsvp-dept" type="text" required placeholder="Ví dụ: IT / Kỹ thuật / Kinh doanh / HCNS..." class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-4 py-2.5 text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Trạng thái tham dự</label>
+          <select id="rsvp-status" class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-4 py-2.5 text-white focus:outline-none focus:border-gold">
+            <option value="yes">Tham dự</option>
+            <option value="no">Không tham dự</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gold-light/80 mb-1.5">Ghi chú (ăn chay, dị ứng thực phẩm...)</label>
+          <textarea id="rsvp-note" rows="3" placeholder="Không có ghi chú đặc biệt..." class="w-full rounded-xl bg-obsidian/80 border border-gold/30 px-4 py-2.5 text-white focus:outline-none focus:border-gold"></textarea>
+        </div>
+        <button type="submit" class="btn-gold w-full rounded-full py-3 font-semibold mt-2 cursor-pointer">
+          Gửi xác nhận
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO (THAY CHO ALERT) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-[#0e172c] border border-gold/60 text-gold-light px-6 py-3 rounded-full shadow-2xl text-sm flex items-center gap-2.5">
+      <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Thành công!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. HIỆU ỨNG HẠT BỤI VÀNG RƠI NHẸ (BACKGROUND CANVAS)
+    // =========================================================================
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let dustParticles = [];
+
+    function resizeCanvases() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function initDust() {
+      dustParticles = [];
+      const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+      for (let i = 0; i < count; i++) {
+        dustParticles.push({
+          x: Math.random() * bgCanvas.width,
+          y: Math.random() * bgCanvas.height,
+          r: Math.random() * 2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: Math.random() * 0.45 + 0.15,
+          alpha: Math.random() * 0.65 + 0.2,
+          twinkle: Math.random() * 0.02 + 0.005,
+        });
+      }
+    }
+
+    function animateDust() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (const p of dustParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha += p.twinkle;
+        if (p.alpha > 0.85 || p.alpha < 0.15) p.twinkle *= -1;
+        if (p.y > bgCanvas.height + 5) {
+          p.y = -5;
+          p.x = Math.random() * bgCanvas.width;
+        }
+        if (p.x > bgCanvas.width + 5) p.x = -5;
+        if (p.x < -5) p.x = bgCanvas.width + 5;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(244, 215, 120, ${p.alpha})`;
+        bgCtx.shadowBlur = 8;
+        bgCtx.shadowColor = '#d4af37';
+        bgCtx.fill();
+      }
+      requestAnimationFrame(animateDust);
+    }
+
+    // =========================================================================
+    // 2. HIỆU ỨNG PHÁO HOA GIẤY VÀNG (CONFETTI)
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    const goldPalette = ['#FF9900', '#FFA000', '#F5C563', '#f9e59c', '#fff3c4'];
+
+    function launchConfetti(amount = 110) {
+      const originX = confettiCanvas.width / 2;
+      const originY = confettiCanvas.height * 0.42;
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 10 + 4;
+        confettiPieces.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4,
+          size: Math.random() * 7 + 4,
+          color: goldPalette[Math.floor(Math.random() * goldPalette.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.18,
+          life: 1,
+          decay: Math.random() * 0.008 + 0.006,
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const p = confettiPieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.life -= p.decay;
+
+        if (p.life <= 0) {
+          confettiPieces.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        cCtx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // =========================================================================
+    // 3. ĐỒNG HỒ ĐẾM NGƯỢC (COUNTDOWN)
+    // =========================================================================
+    const targetDate = new Date('2026-01-08T18:00:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 4. HIỂN THỊ THÔNG BÁO (TOAST)
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3500);
+    }
+
+    // =========================================================================
+    // 5. TƯƠNG TÁC MỞ THIỆP, TÙY CHỈNH, RSVP & IN
+    // =========================================================================
+    const envelopeOverlay = document.getElementById('envelope-overlay');
+    const openCardBtn = document.getElementById('open-card-btn');
+
+    openCardBtn.addEventListener('click', () => {
+      envelopeOverlay.classList.add('opened');
+      launchConfetti(140);
+      document.querySelectorAll('.fade-in-up').forEach((el, idx) => {
+        setTimeout(() => el.classList.add('visible'), 180 + idx * 130);
+      });
+    });
+
+    // Bảng tùy chỉnh nhanh
+    const customizerDrawer = document.getElementById('customizer-drawer');
+    document.getElementById('open-customizer-btn').addEventListener('click', () => {
+      customizerDrawer.classList.remove('translate-x-full');
+    });
+    document.getElementById('close-customizer-btn').addEventListener('click', () => {
+      customizerDrawer.classList.add('translate-x-full');
+    });
+
+    document.getElementById('apply-custom-btn').addEventListener('click', () => {
+      const company = document.getElementById('input-company').value.trim();
+      const recipient = document.getElementById('input-recipient').value.trim();
+      const time = document.getElementById('input-time').value.trim();
+      const dateText = document.getElementById('input-date-text').value.trim();
+      const venue = document.getElementById('input-venue').value.trim();
+      const address = document.getElementById('input-address').value.trim();
+      const mapLink = document.getElementById('input-map-link').value.trim();
+      const dressCode = document.getElementById('input-dresscode').value.trim();
+      const wishes = document.getElementById('input-wishes').value.trim();
+
+      if (company) {
+        document.getElementById('display-company').textContent = company;
+        document.getElementById('cover-company').textContent = company;
+      }
+      if (recipient) {
+        document.getElementById('display-recipient').textContent = recipient;
+        document.getElementById('cover-recipient').textContent = recipient;
+      }
+      if (time) document.getElementById('display-time').textContent = time;
+      if (dateText) document.getElementById('display-date-text').textContent = dateText;
+      if (venue) document.getElementById('display-venue').textContent = venue;
+      if (address) document.getElementById('display-address').textContent = address;
+      if (mapLink) document.getElementById('display-map-link').href = mapLink;
+      if (dressCode) document.getElementById('display-dresscode').textContent = dressCode;
+      if (wishes) document.getElementById('display-wishes').textContent = wishes;
+
+      customizerDrawer.classList.add('translate-x-full');
+      showToast('Đã cập nhật nội dung thiệp mời!');
+    });
+
+    // Modal RSVP
+    const rsvpModal = document.getElementById('rsvp-modal');
+    document.getElementById('open-rsvp-btn').addEventListener('click', () => {
+      rsvpModal.classList.remove('hidden');
+      rsvpModal.classList.add('flex');
+    });
+    document.getElementById('close-rsvp-btn').addEventListener('click', () => {
+      rsvpModal.classList.add('hidden');
+      rsvpModal.classList.remove('flex');
+    });
+    rsvpModal.addEventListener('click', (e) => {
+      if (e.target === rsvpModal) {
+        rsvpModal.classList.add('hidden');
+        rsvpModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const dept = document.getElementById('rsvp-dept').value.trim();
+      rsvpModal.classList.add('hidden');
+      rsvpModal.classList.remove('flex');
+      launchConfetti(90);
+      showToast(`Cảm ơn ${name} (${dept})! TLTS đã ghi nhận xác nhận của bạn.`);
+      e.target.reset();
+    });
+
+    // In / Lưu thiệp
+    document.getElementById('print-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Khởi chạy khi trang tải xong
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      initDust();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvases();
+      initDust();
+      animateDust();
+      animateConfetti();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
